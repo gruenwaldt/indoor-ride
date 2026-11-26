@@ -27,6 +27,28 @@ dotnet run --project IndoorRide.csproj
 
 Oder `./run.sh` verwenden. Als Gerätename ist standardmäßig `JOROTO X4S` eingetragen; der individuelle BLE-Name und die MAC-Adresse müssen gegebenenfalls in der Oberfläche angepasst werden. Die MAC-Adresse ist standardmäßig leer. Die Einstellungen einschließlich des Watt-Faktors (`0.30` voreingestellt) liegen in `~/.config/indoor-ride/config.json`.
 
+## Installation unter Fedora
+
+Voraussetzungen sind ein installiertes .NET 10 SDK sowie BlueZ und systemd. Das Setup-Skript veröffentlicht die App selbstständig für `x86_64` oder `aarch64` inklusive .NET-Runtime und legt sie benutzerlokal mit Startermenü-Eintrag und App-Icon ab:
+
+```bash
+sudo dnf install bluez systemd
+./install-fedora.sh
+```
+
+Danach **Indoor Ride** im Anwendungsmenü starten oder `~/.local/bin/indoor-ride` ausführen. Die Installation benötigt keine Root-Rechte; App-Einstellungen und Logs bleiben außerhalb des Installationsverzeichnisses erhalten.
+
+## Flatpak-Bundle erstellen
+
+Für den Flatpak-Build werden `flatpak`, `flatpak-builder`, das .NET 10 SDK und das Freedesktop SDK/Runtime 25.08 benötigt. Falls die Runtime noch nicht installiert ist:
+
+```bash
+flatpak install flathub org.freedesktop.Sdk//25.08 org.freedesktop.Platform//25.08
+./build-flatpak.sh
+```
+
+Das Skript erzeugt ein lokales Bundle unter `dist/`. Es braucht kein Zertifikat oder eigenen Signaturschlüssel; lokal installieren lässt es sich mit dem vom Skript ausgegebenen `flatpak install --user --bundle`-Befehl. Flatpak-Werkzeuge werden direkt aus dem `PATH` oder – falls das Skript in einer Entwicklungs-Sandbox läuft – über `flatpak-spawn --host` auf dem Fedora-Host aufgerufen. Für Bluetooth erhält die App Zugriff auf den BlueZ-D-Bus und verwendet `flatpak-spawn --host`, um `bluetoothctl` und `busctl` des Hosts aufzurufen. Dadurch ist Host-Spawn in der Sandbox freigegeben und die Isolation gegenüber einer Flatpak-App ohne diese Berechtigung reduziert; installiere die App nur, wenn du ihrem Code vertraust.
+
 Beim Öffnen der App startet die Verbindungssuche automatisch. Beim manuellen Trennen oder Schließen der App wird eine laufende oder pausierte Aufzeichnung zuerst gestoppt und automatisch als TCX in `~/Downloads` exportiert; erst danach wird die BLE-Verbindung getrennt bzw. das Fenster geschlossen. Auch die Schaltfläche **Stopp** speichert automatisch. Dateinamen enthalten Startzeit und werden bei Namenskollisionen nummeriert. Die Aufzeichnung startet automatisch bei erkannter Bewegung, pausiert nach 5 Sekunden ohne tatsächliche Kurbel-/Radumdrehung und wird bei erneuter Bewegung fortgesetzt. Im Stillstand zeigt die Live-Ansicht Kadenz und Geschwindigkeit als 0 an, auch wenn das Bike weiterhin unveränderte CSC-Pakete sendet. Die Schaltflächen **Verbinden** und **Trennen** sowie **Start**, **Pause**, **Weiter** und **Stopp** bleiben für manuelle Steuerung verfügbar; **Pause** kann auch nach einer automatischen Inaktivitätspause gedrückt werden, um eine manuelle Pause festzuhalten. Die Verbindung scannt nach dem konfigurierten Gerätenamen und verbindet danach mit der gefundenen BLE-Adresse. Falls der Name eine andere Adresse als die konfigurierte MAC meldet, wird die gefundene Adresse verwendet (BLE-Geräte können private/wechselnde Adressen verwenden). Falls kein Name gefunden wird, probiert die App die konfigurierte MAC als Fallback. FTMS wird bevorzugt; wenn es nicht angeboten wird, nutzt die App CSC Measurement (Cycling Speed and Cadence, UUID `0x2A5B`). Im CSC-Modus werden Kadenz aus den Kurbelumdrehungen und – falls Radumdrehungen gesendet werden – Geschwindigkeit/Distanz aufgezeichnet. Geschwindigkeit/Distanz verwenden vorläufig einen Standard-Radumfang von 2,105 m. Das Bike meldet in diesem Modus keine Watt; es werden keine Watt in der Oberfläche angezeigt und die TCX-Datei enthält nur tatsächlich verfügbare Messwerte. Proprietäre Herstellerpakete werden nicht ohne dokumentiertes Format interpretiert. **TCX speichern** öffnet weiterhin den Dateidialog für einen zusätzlichen manuellen Export.
 
 Während einer Aufzeichnung wird zusätzlich in `~/Downloads` eine gültige TCX-Wiederherstellungsdatei mit dem Suffix `-recovery.tcx` angelegt. Sie wird beim ersten Messpunkt und danach spätestens alle fünf aufgezeichneten Messpunkte atomar aktualisiert; bei Pause und Stopp wird ein letzter Snapshot geschrieben. Nach einem Absturz kann die zuletzt gespeicherte Wiederherstellungsdatei direkt manuell zu Strava hochgeladen werden. Nach erfolgreichem regulärem TCX-Export wird sie entfernt. Scheitert der Export, bleibt die Wiederherstellungsdatei erhalten; Status und Protokoll zeigen den Pfad an.
@@ -69,8 +91,8 @@ Wenn die Verbindung erfolgreich ist, aber FTMS nicht angeboten wird, verwendet d
 - [x] Todo 07 - km größer anzeigen
 - [ ] Todo 08 - Settings hinter dialog menü verstecken, verbindungsprotokoll ebenso
 - [x] Todo 09 - Projekt bereinigen um private details um es als MIT Lizenz freigeben zu können
-- [ ] Todo 10 - setup generieren um es bequem unter fedora installieren zu können
-- [ ] Todo 11 - Github upload
+- [x] Todo 10 - setup generieren um es bequem unter fedora installieren zu können
+- [x] Todo 11 - Github upload
 - [ ] Todo 12 - lege eine Bike Verwaltung an, die mehrere Bikes hinzufügen lässt und in einer config abspeichert. das gewählte beim nächstne appstart wieder auswählen, die auswahl als menü dropdown wo nur der bikename angezeigt wird
 - [ ] Todo 13 - lass eine zieldauer eingeben, und zeige einen timer bis dahin an. speichere die zielzeit und zeige sie nach dem nächsten appstart wieder an
 - [ ] Todo 14 - zeige auch die km als große kachel an
