@@ -1,0 +1,128 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+xmlns:views="using:IndoorRide.Views"
+        x:Class="IndoorRide.MainWindow"
+        Title="Indoor Ride"
+        Icon="/Assets/indoor-ride-icon.png"
+        Width="960" Height="780" MinWidth="760" MinHeight="700"
+        Background="#EFF5F6">
+  <Grid RowDefinitions="Auto,*,Auto" Margin="22" RowSpacing="16">
+    <Border Background="#07839F" CornerRadius="16" Padding="22,18">
+      <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="16">
+        <Border Width="54" Height="54" Background="#FFFFFF" CornerRadius="14" VerticalAlignment="Center">
+          <Image Source="/Assets/indoor-ride-icon.png" Width="48" Height="48" />
+        </Border>
+        <StackPanel Grid.Column="1" Spacing="3" VerticalAlignment="Center">
+          <TextBlock Text="INDOOR RIDE" FontSize="12" FontWeight="Bold" Foreground="#C6F0EE" />
+          <TextBlock Text="JOROTO X4S" FontSize="25" FontWeight="SemiBold" Foreground="White" />
+          <TextBlock Text="Bluetooth · Live-Training · TCX-Export" FontSize="13" Foreground="#DDF4F4" />
+        </StackPanel>
+        <Border Grid.Column="2" Background="#086D86" CornerRadius="10" Padding="14,10" VerticalAlignment="Center">
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Ellipse Width="9" Height="9" Fill="#FFC928" VerticalAlignment="Center" />
+            <TextBlock Text="{Binding ConnectionStatus}" Foreground="White" VerticalAlignment="Center" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Border>
+
+    <Grid Grid.Row="1" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="14">
+      <Border Grid.Row="0" Background="White" BorderBrush="#DDE9EA" BorderThickness="1" CornerRadius="14" Padding="18">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="18">
+          <StackPanel Spacing="12">
+            <TextBlock Text="GERÄT VERBINDEN" FontSize="12" FontWeight="Bold" Foreground="#07839F" />
+            <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+              <StackPanel Spacing="5">
+                <TextBlock Text="Bluetooth-Name" FontSize="12" Foreground="#607980" />
+                <TextBox Text="{Binding DeviceName, Mode=TwoWay}" />
+              </StackPanel>
+              <StackPanel Grid.Column="1" Spacing="5">
+                <TextBlock Text="MAC-Adresse (optional)" FontSize="12" Foreground="#607980" />
+                <TextBox Text="{Binding MacAddress, Mode=TwoWay}" />
+              </StackPanel>
+            </Grid>
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="8" VerticalAlignment="Bottom">
+            <Button Content="Verbinden" Command="{Binding ConnectCommand}" Background="#07839F" Foreground="White" Padding="17,10" />
+            <Button Content="Trennen" Command="{Binding DisconnectCommand}" Background="#EAF3F4" Foreground="#12677A" Padding="17,10" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Grid Grid.Row="1" ColumnDefinitions="*,*,*" ColumnSpacing="14">
+        <Border Background="White" BorderBrush="#DDE9EA" BorderThickness="1" CornerRadius="14" Padding="18">
+          <Grid RowDefinitions="Auto,Auto,*">
+            <Border Height="4" Background="#FFC928" CornerRadius="2" HorizontalAlignment="Left" Width="38" />
+            <TextBlock Grid.Row="1" Text="GESCHWINDIGKEIT" FontSize="12" FontWeight="Bold" Foreground="#607980" Margin="0,13,0,7" />
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="5" VerticalAlignment="Center">
+              <TextBlock Text="{Binding SpeedText}" FontSize="38" FontWeight="SemiBold" Foreground="#116A7D" />
+            </StackPanel>
+          </Grid>
+        </Border>
+        <Border Grid.Column="1" Background="White" BorderBrush="#DDE9EA" BorderThickness="1" CornerRadius="14" Padding="18">
+          <Grid RowDefinitions="Auto,Auto,Auto,Auto">
+            <Border Height="4" Background="#47B9BC" CornerRadius="2" HorizontalAlignment="Left" Width="38" />
+            <TextBlock Grid.Row="1" Text="TRITTFREQUENZ" FontSize="12" FontWeight="Bold" Foreground="#607980" Margin="0,13,0,7" />
+            <StackPanel Grid.Row="2" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+              <TextBlock Text="{Binding CadenceText}" FontSize="38" FontWeight="SemiBold" Foreground="#116A7D" />
+              <TextBlock Text="RPM" FontSize="12" Foreground="#71878C" Margin="0,0,0,7" VerticalAlignment="Bottom" />
+            </StackPanel>
+            <Grid Grid.Row="3" RowDefinitions="Auto,64" Margin="0,6,0,0">
+              <TextBlock Text="KADENZVERLAUF · LETZTE 60 MESSWERTE" FontSize="9" FontWeight="Bold" Foreground="#819398" />
+              <views:CadenceGraph Grid.Row="1" Values="{Binding CadenceGraphValues}" />
+            </Grid>
+          </Grid>
+        </Border>
+        <Border Grid.Column="2" Background="White" BorderBrush="#DDE9EA" BorderThickness="1" CornerRadius="14" Padding="18">
+          <Grid RowDefinitions="Auto,Auto,*">
+            <Border Height="4" Background="#07839F" CornerRadius="2" HorizontalAlignment="Left" Width="38" />
+            <TextBlock Grid.Row="1" Text="FAHRZEIT" FontSize="12" FontWeight="Bold" Foreground="#607980" Margin="0,13,0,7" />
+            <StackPanel Grid.Row="2" VerticalAlignment="Center" Spacing="5">
+              <TextBlock Text="{Binding ElapsedText}" FontSize="30" FontWeight="SemiBold" Foreground="#116A7D" />
+              <TextBlock Text="{Binding DistanceText}" FontSize="13" Foreground="#71878C" />
+            </StackPanel>
+          </Grid>
+        </Border>
+      </Grid>
+
+      <Border Grid.Row="2" Background="#E3F3F3" BorderBrush="#B9DEDF" BorderThickness="1" CornerRadius="12" Padding="15">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="18">
+          <StackPanel Spacing="5">
+            <TextBlock Text="FAHRTSTATUS" FontSize="11" FontWeight="Bold" Foreground="#07839F" />
+            <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" Foreground="#355D66" />
+            <TextBlock Text="{Binding TelemetryStatus}" FontSize="11" Foreground="#607980" TextWrapping="Wrap" />
+          </StackPanel>
+          <StackPanel Grid.Column="1" Orientation="Horizontal" Spacing="7" VerticalAlignment="Center">
+            <Button Content="Start" Command="{Binding StartCommand}" Background="#07839F" Foreground="White" Padding="13,9" />
+            <Button Content="Pause" Command="{Binding PauseCommand}" Background="White" Foreground="#12677A" Padding="13,9" />
+            <Button Content="Weiter" Command="{Binding ResumeCommand}" Background="White" Foreground="#12677A" Padding="13,9" />
+            <Button Content="Stopp" Command="{Binding StopCommand}" Background="#FFC928" Foreground="#29464C" Padding="13,9" />
+          </StackPanel>
+        </Grid>
+      </Border>
+
+      <Expander Grid.Row="3" Header="VERBINDUNGSPROTOKOLL" IsExpanded="True"
+                VerticalAlignment="Stretch" MinHeight="100">
+        <Border Background="White" BorderBrush="#DDE9EA" BorderThickness="1" CornerRadius="12" Padding="12" Margin="0,8,0,0">
+          <Grid RowDefinitions="Auto,*" RowSpacing="7">
+            <TextBlock Grid.Row="0" Text="{Binding DiagnosticLogPath}" FontSize="11" Foreground="#71878C" TextWrapping="Wrap" />
+            <TextBox Grid.Row="1" Text="{Binding DiagnosticText}" IsReadOnly="True" AcceptsReturn="True"
+                     TextWrapping="Wrap" VerticalAlignment="Stretch" HorizontalAlignment="Stretch"
+                     FontFamily="monospace" FontSize="11" />
+          </Grid>
+        </Border>
+      </Expander>
+    </Grid>
+
+    <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="14">
+      <Border Background="White" BorderBrush="#DDE9EA" BorderThickness="1" CornerRadius="12" Padding="12,9">
+        <StackPanel Orientation="Horizontal" Spacing="9" VerticalAlignment="Center">
+          <TextBlock Text="Watt-Faktor" Foreground="#45656D" VerticalAlignment="Center" />
+          <NumericUpDown Value="{Binding PowerFactor, Mode=TwoWay}" Minimum="0.01" Maximum="5" Increment="0.01" FormatString="0.00" Width="88" />
+          <TextBlock Text="lokal gespeichert" FontSize="11" Foreground="#819398" VerticalAlignment="Center" />
+        </StackPanel>
+      </Border>
+      <Button Grid.Column="1" Content="TCX speichern" Command="{Binding SaveCommand}" Background="#FFC928" Foreground="#29464C" FontWeight="SemiBold" Padding="20,12" />
+    </Grid>
+  </Grid>
+</Window>
