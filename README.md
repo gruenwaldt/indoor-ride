@@ -81,19 +81,3 @@ busctl tree --list org.bluez
 `bluetoothctl` kommt aus BlueZ, `busctl` aus systemd. Bei „Permission denied“ muss der Prozess Zugriff auf den System-D-Bus und BlueZ haben. „Indoor Bike Data … nicht gefunden“ kann auf eine noch nicht abgeschlossene GATT-Erkennung oder fehlende FTMS-Unterstützung hindeuten; zuerst in `bluetoothctl` verbinden und dann erneut versuchen.
 
 Wenn die Verbindung erfolgreich ist, aber FTMS nicht angeboten wird, verwendet die App CSC als Fallback. Beispielsweise weisen `0x2A5B` (CSC Measurement), `0x2A5C` (CSC Feature) und `0x2A5D` (CSC Control Point) auf Cycling Speed and Cadence hin; dies liefert Kadenz und möglicherweise Radtempo, aber keine Wattwerte. Proprietäre Characteristic-UUIDs wie `0xFFF1`/`0xFFF2` oder `0xFFxx` sind herstellerspezifisch und benötigen eine Protokollbeschreibung, bevor ihre Inhalte verlässlich decodiert werden können.
-
-- [x] Todo 01 - gespeicherte datei prüfen
-- [x] Todo 02 - watt ausblenden
-- [x] Todo 03 - beim start verbinden, beim schließen trennen
-- [x] Todo 04 - tcx automatisch beim stoppen nach downloads speichern
-- [x] Todo 05 - interface schön machen
-- [x] Todo 06 - Graph für Trittfrequenz
-- [x] Todo 07 - km größer anzeigen
-- [ ] Todo 08 - Settings hinter dialog menü verstecken, verbindungsprotokoll ebenso
-- [x] Todo 09 - Projekt bereinigen um private details um es als MIT Lizenz freigeben zu können
-- [x] Todo 10 - setup generieren um es bequem unter fedora installieren zu können
-- [x] Todo 11 - Github upload
-- [ ] Todo 12 - lege eine Bike Verwaltung an, die mehrere Bikes hinzufügen lässt und in einer config abspeichert. das gewählte beim nächstne appstart wieder auswählen, die auswahl als menü dropdown wo nur der bikename angezeigt wird
-- [ ] Todo 13 - lass eine zieldauer eingeben, und zeige einen timer bis dahin an. speichere die zielzeit und zeige sie nach dem nächsten appstart wieder an
-- [ ] Todo 14 - zeige auch die km als große kachel an
-- [ ] Todo 15 - entferne den Watt faktor
